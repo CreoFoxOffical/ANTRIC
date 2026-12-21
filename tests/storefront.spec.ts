@@ -30,7 +30,9 @@ test("guest search, wishlist, variant selection and persistent cart", async ({
     page.getByRole("button", { name: "34", exact: true }),
   ).toBeDisabled();
   await page.getByRole("button", { name: "Add to bag" }).click();
-  await expect(page.getByRole("alert")).toHaveText("Please choose your size.");
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText(
+    "Please choose your size.",
+  );
   await page.getByRole("button", { name: "28", exact: true }).click();
   await page.getByRole("button", { name: "Add to bag" }).click();
   await page.getByRole("link", { name: "View your bag" }).click();

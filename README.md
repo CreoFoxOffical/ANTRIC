@@ -36,3 +36,7 @@ Connect this repository to Netlify using the existing `netlify.toml`. Set enviro
 - Next milestone: move the catalog and stock into Neon PostgreSQL, build the admin and customer order flows, then connect payments, shipping, and transactional email with approved business settings.
 
 Product names, prices, imagery and brand direction are sample content for review. Replace them with approved ANTRIC catalog and brand assets before opening the store for orders.
+
+### Preview imagery
+
+The campaign and catalog images were created with the built-in image generation tool and exported as compressed WebP files. The campaign prompt called for two South Asian fashion models in ivory and charcoal streetwear, staggered poses, a sunlit textured concrete studio, warm neutrals, natural textile detail, models on the right and space for the storefront headline on the left. The catalog prompt called for a six-frame studio contact sheet of an ivory oversized tee, black wide-leg jeans, olive cargo pants, white linen shirt, charcoal hoodie and brown ribbed top, using consistent warm-gray backgrounds and soft directional light. Both prompts excluded text, logos and watermarks.
