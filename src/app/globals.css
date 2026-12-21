@@ -350,6 +350,9 @@ h3 {
   object-position: center 47%;
   animation: fade-in 0.55s ease both;
 }
+.hero-campaign .hero-image img {
+  object-position: center top;
+}
 .hero-campaign::after {
   content: "";
   position: absolute;
@@ -1375,17 +1378,18 @@ h3 {
   }
   .hero-image {
     inset: 0 0 auto 0;
-    height: 400px;
+    height: 350px;
   }
-  .hero-image img {
+  .hero-image img,
+  .hero-campaign .hero-image img {
     object-position: 68% center;
   }
   .hero-campaign::after {
-    background: linear-gradient(0deg, #d9c5ac 0%, #d9c5ac 39%, transparent 57%);
+    background: none;
   }
   .hero-copy {
-    margin: 285px 6% 78px;
-    padding: 20px 0 0;
+    margin: 350px 6% 78px;
+    padding: 27px 0 0;
     max-width: 94%;
   }
   .hero h1 {
@@ -1566,10 +1570,10 @@ h3 {
     min-height: 620px;
   }
   .hero-image {
-    height: 340px;
+    height: 280px;
   }
   .hero-copy {
-    margin-top: 255px;
+    margin-top: 280px;
   }
   .hero h1 {
     font-size: 80px;
