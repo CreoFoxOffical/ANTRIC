@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.netlify/
+.env*
+!.env.example
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+ANTRIC_MASTER_PLAN.md
+Basic req.jpg
