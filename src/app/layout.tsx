@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "@fontsource-variable/manrope";
 import "@fontsource/barlow-condensed/700.css";
 import "./globals.css";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
+import { SiteChrome } from "@/components/site-chrome";
 import { StoreProvider } from "@/components/store";
+import { DemoProvider } from "@/components/demo-provider";
 
 export const metadata: Metadata = {
   title: {
@@ -22,14 +22,12 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <StoreProvider>
-          <a className="skip-link" href="#main-content">
-            Skip to content
-          </a>
-          <Header />
-          <div id="main-content" tabIndex={-1}>
-            {children}
-          </div>
-          <Footer />
+          <DemoProvider>
+            <a className="skip-link" href="#main-content">
+              Skip to content
+            </a>
+            <SiteChrome>{children}</SiteChrome>
+          </DemoProvider>
         </StoreProvider>
       </body>
     </html>

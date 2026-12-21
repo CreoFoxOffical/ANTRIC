@@ -103,4 +103,71 @@ test("account offers email and mobile sign-in", async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByLabel("Email address")).toBeVisible();
   await expect(page.getByLabel("Full name")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Already have an account? Sign in" })
+    .click();
+  await page
+    .getByRole("button", { name: "Mobile number", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Send OTP", exact: true }).click();
+  await page.getByLabel("Verification code").fill("123456");
+  await page.getByRole("button", { name: "Verify and sign in" }).click();
+  await expect(page.getByRole("heading", { name: "Checkout." })).toBeVisible();
+  await page.goto("/account", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("heading", { name: "Hello, Aarav." }),
+  ).toBeVisible();
+});
+
+test("showroom checkout and linked admin fulfillment workflow", async ({
+  page,
+}) => {
+  await page.goto("/products/wide-leg-black-jeans", {
+    waitUntil: "domcontentloaded",
+  });
+  await page.getByRole("button", { name: "28", exact: true }).click();
+  await page.getByRole("button", { name: "Buy now" }).click();
+  await page.getByRole("button", { name: "Use demo account" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Where should we deliver?" }),
+  ).toBeVisible();
+  await page.getByLabel("Promo code").fill("ANTRIC10");
+  await page.getByRole("button", { name: "Apply", exact: true }).click();
+  await expect(page.getByText(/ANTRIC10 applied/)).toBeVisible();
+  await page.getByRole("button", { name: /Place demo order/ }).click();
+  await expect(
+    page.getByRole("heading", { name: "You're all set!" }),
+  ).toBeVisible();
+  const orderUrl = page.url();
+  const orderId = orderUrl.split("/").pop()?.split("?")[0] ?? "";
+  await page.goto("/admin", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Orders", exact: true }).click();
+  await page
+    .getByLabel(`Fulfillment status for ${orderId}`)
+    .selectOption("Shipped");
+  await page.goto(orderUrl, { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".tracking-step.reached").last()).toContainText(
+    "Shipped",
+  );
+  await page.goto("/account/orders/AN-24071", {
+    waitUntil: "domcontentloaded",
+  });
+  await page
+    .getByRole("button", { name: "Request return or exchange" })
+    .click();
+  await page.getByRole("button", { name: "Submit demo request" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Return request" }),
+  ).toBeVisible();
+  await page.goto("/admin", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: /Returns/ }).click();
+  await page
+    .getByRole("row")
+    .filter({ hasText: "AN-24071" })
+    .getByRole("button", { name: "Approve", exact: true })
+    .click();
+  await page.goto("/account/orders/AN-24071", {
+    waitUntil: "domcontentloaded",
+  });
+  await expect(page.getByText("Approved", { exact: true })).toBeVisible();
 });

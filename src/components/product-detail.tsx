@@ -2,20 +2,40 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Heart, Ruler, ShoppingBag, X } from "lucide-react";
-import { useState } from "react";
+import {
+  ArrowRight,
+  Check,
+  Heart,
+  Ruler,
+  ShoppingBag,
+  X,
+  Truck,
+  Star,
+  Bell,
+  ShieldCheck,
+} from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { type Product, products, rupees } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
 import { useStore } from "./store";
 
 export function ProductDetail({ product }: { product: Product }) {
+  const router = useRouter();
   const [size, setSize] = useState("");
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
   const [chart, setChart] = useState(false);
   const [zoom, setZoom] = useState(false);
-  const { wishlist, toggleWishlist, addToCart } = useStore();
+  const [pin, setPin] = useState("");
+  const [delivery, setDelivery] = useState("");
+  const [notify, setNotify] = useState(false);
+  const { wishlist, toggleWishlist, addToCart, recordViewed, ready } =
+    useStore();
   const saved = wishlist.includes(product.id);
+  useEffect(() => {
+    if (ready) recordViewed(product.id);
+  }, [product.id, ready, recordViewed]);
 
   function add() {
     if (!size) {
@@ -25,6 +45,15 @@ export function ProductDetail({ product }: { product: Product }) {
     addToCart(product, size);
     setAdded(true);
     setError("");
+  }
+
+  function buyNow() {
+    if (!size) {
+      setError("Please choose your size.");
+      return;
+    }
+    addToCart(product, size);
+    router.push("/checkout");
   }
 
   return (
@@ -58,6 +87,10 @@ export function ProductDetail({ product }: { product: Product }) {
           <p className="muted">
             {product.color} · {product.fit}
           </p>
+          <a href="#product-reviews" className="product-rating">
+            <Star size={15} fill="currentColor" /> <strong>4.6</strong>
+            <span>Sample customer reviews</span>
+          </a>
           <div className="detail-price">
             <strong>{rupees(product.price)}</strong>
             {product.originalPrice && (
@@ -93,13 +126,33 @@ export function ProductDetail({ product }: { product: Product }) {
           </div>
           {chart && (
             <div className="size-chart">
-              <strong>Size guide</strong>
+              <strong>Size guide — sample measurements</strong>
               <p>
-                Choose your usual size for the intended{" "}
-                {product.fit.toLowerCase()} fit. Numeric sizes refer to waist
-                size in inches. Garment-specific measurements will be added with
-                the final product catalog.
+                Measurements in inches. Choose your usual size for the intended{" "}
+                {product.fit.toLowerCase()} fit.
               </p>
+              <div className="table-scroll">
+                <table className="size-table">
+                  <thead>
+                    <tr>
+                      <th>Size</th>
+                      <th>
+                        {/^\d/.test(product.sizes[0]) ? "Waist" : "Chest"}
+                      </th>
+                      <th>Fit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {product.sizes.map((item, index) => (
+                      <tr key={item}>
+                        <td>{item}</td>
+                        <td>{/^\d/.test(item) ? item : 34 + index * 2}</td>
+                        <td>{product.fit}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
           <div className="sizes">
@@ -120,6 +173,18 @@ export function ProductDetail({ product }: { product: Product }) {
               </button>
             ))}
           </div>
+          {product.unavailable?.length ? (
+            <button
+              className="text-action"
+              onClick={() => setNotify(!notify)}
+              aria-pressed={notify}
+            >
+              <Bell size={16} />
+              {notify
+                ? "Sample restock alert saved"
+                : "Notify me about sold-out sizes"}
+            </button>
+          ) : null}
           {error && (
             <p className="error" role="alert">
               {error}
@@ -139,11 +204,56 @@ export function ProductDetail({ product }: { product: Product }) {
               <Heart size={22} fill={saved ? "currentColor" : "none"} />
             </button>
           </div>
+          <button
+            className="button button-outline buy-now-button"
+            onClick={buyNow}
+          >
+            Buy now <ArrowRight size={18} />
+          </button>
           {added && (
             <Link className="underlined-link" href="/cart">
               View your bag <ArrowRight size={16} />
             </Link>
           )}
+          <div className="product-delivery">
+            <div className="panel-heading">
+              <h3>Delivery options</h3>
+              <Truck size={21} />
+            </div>
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                setDelivery(
+                  /^\d{6}$/.test(pin)
+                    ? "Demo estimate: delivery in 3–5 business days. Cash on delivery available."
+                    : "Enter a valid 6-digit PIN code.",
+                );
+              }}
+            >
+              <input
+                aria-label="Delivery PIN code"
+                placeholder="Enter PIN code"
+                value={pin}
+                onChange={(event) =>
+                  setPin(event.target.value.replace(/\D/g, "").slice(0, 6))
+                }
+                inputMode="numeric"
+                maxLength={6}
+              />
+              <button type="submit" className="text-action">
+                Check
+              </button>
+            </form>
+            {delivery && <p role="status">{delivery}</p>}
+            <p>
+              <ShieldCheck size={16} /> Free standard delivery above ₹999 ·
+              14-day demo returns
+            </p>
+          </div>
+          <div className="product-offer">
+            <strong>Extra 10% off with ANTRIC10</strong>
+            <p>Sample offer on orders of ₹999 or more.</p>
+          </div>
           <div className="detail-accordion">
             <details open>
               <summary>Fabric & fit</summary>
@@ -155,13 +265,49 @@ export function ProductDetail({ product }: { product: Product }) {
             <details>
               <summary>Delivery & returns</summary>
               <p>
-                Delivery options and return policies will be confirmed before
-                the store accepts orders.
+                Standard and express delivery options, with sample 14-day
+                returns and size exchanges. Explore the demo checkout for
+                details.
               </p>
             </details>
           </div>
         </div>
       </div>
+      <section className="product-reviews" id="product-reviews">
+        <div className="section-heading">
+          <div>
+            <p className="small-label accent-label">
+              CUSTOMER FEEDBACK · SAMPLE
+            </p>
+            <h2>What shoppers say.</h2>
+          </div>
+          <div className="review-score">
+            <strong>4.6</strong>
+            <span>★★★★★</span>
+          </div>
+        </div>
+        <div className="review-grid">
+          {[
+            {
+              name: "Aarav S.",
+              text: "Really comfortable fabric and a great everyday fit.",
+              title: "Great quality",
+            },
+            {
+              name: "Meera K.",
+              text: "Loved the shape and feel. Easy to style with other pieces.",
+              title: "A wardrobe staple",
+            },
+          ].map((review) => (
+            <article className="demo-panel" key={review.name}>
+              <div className="review-stars">★★★★★</div>
+              <h3>{review.title}</h3>
+              <p>{review.text}</p>
+              <span className="muted">{review.name} · Sample review</span>
+            </article>
+          ))}
+        </div>
+      </section>
       <section className="related-section">
         <div className="section-heading">
           <h2>Wear it with.</h2>

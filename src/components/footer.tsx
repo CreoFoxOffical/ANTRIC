@@ -24,6 +24,7 @@ export function Footer() {
         <div>
           <h3>Customer care</h3>
           <Link href="/account">My account</Link>
+          <Link href="/account/orders">Track orders</Link>
           <Link href="/wishlist">Wishlist</Link>
           <Link href="/help">Contact & delivery</Link>
         </div>
@@ -34,6 +35,9 @@ export function Footer() {
           </Link>
           <Link href="/help">
             Get in touch <ArrowUpRight size={13} />
+          </Link>
+          <Link href="/admin">
+            Admin showroom <ArrowUpRight size={13} />
           </Link>
         </div>
       </div>

@@ -14,6 +14,7 @@ import {
 import { useEffect, useState } from "react";
 import { collectionHref, products } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
+import { useStore } from "./store";
 
 const slides = [
   {
@@ -101,6 +102,7 @@ function categoryDiscount(category: string) {
 }
 
 export function Home() {
+  const { recentlyViewed } = useStore();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -279,6 +281,29 @@ export function Home() {
           </Link>
         </div>
       </section>
+      {recentlyViewed.length > 0 && (
+        <section className="section-wrap new-section">
+          <div className="section-heading">
+            <div>
+              <p className="small-label accent-label">
+                PICK UP WHERE YOU LEFT OFF
+              </p>
+              <h2>Recently viewed.</h2>
+            </div>
+            <Link className="underlined-link" href="/shop">
+              Continue exploring <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <div className="products-grid">
+            {recentlyViewed.slice(0, 4).map((id) => {
+              const product = products.find((item) => item.id === id);
+              return product ? (
+                <ProductCard key={id} product={product} />
+              ) : null;
+            })}
+          </div>
+        </section>
+      )}
       <div className="benefits section-wrap">
         <div>
           <PackageCheck />

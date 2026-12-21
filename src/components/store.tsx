@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useState,
@@ -17,6 +18,9 @@ type Store = {
   toggleWishlist: (id: string) => void;
   addToCart: (product: Product, size: string) => void;
   updateQuantity: (id: string, size: string, quantity: number) => void;
+  clearCart: () => void;
+  recentlyViewed: string[];
+  recordViewed: (id: string) => void;
   total: number;
   count: number;
 };
@@ -26,6 +30,7 @@ const StoreContext = createContext<Store | null>(null);
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [cart, setCart] = useState<CartLine[]>([]);
+  const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -34,6 +39,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         localStorage.getItem("antric-wishlist") ?? "[]",
       );
       const savedCart = JSON.parse(localStorage.getItem("antric-cart") ?? "[]");
+      const viewed = JSON.parse(localStorage.getItem("antric-recent") ?? "[]");
+      if (Array.isArray(viewed))
+        setRecentlyViewed(
+          viewed
+            .filter(
+              (id) =>
+                typeof id === "string" &&
+                products.some((item) => item.id === id),
+            )
+            .slice(0, 6),
+        );
       if (Array.isArray(savedWishlist))
         setWishlist(
           savedWishlist.filter(
@@ -70,10 +86,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem("antric-wishlist", JSON.stringify(wishlist));
       localStorage.setItem("antric-cart", JSON.stringify(cart));
+      localStorage.setItem("antric-recent", JSON.stringify(recentlyViewed));
     } catch {
       /* Shopping still works in memory when browser storage is unavailable. */
     }
-  }, [wishlist, cart, ready]);
+  }, [wishlist, cart, recentlyViewed, ready]);
+
+  const recordViewed = useCallback((id: string) => {
+    setRecentlyViewed((previous) =>
+      previous[0] === id
+        ? previous
+        : [id, ...previous.filter((item) => item !== id)].slice(0, 6),
+    );
+  }, []);
 
   function toggleWishlist(id: string) {
     setWishlist((ids) =>
@@ -127,6 +152,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         toggleWishlist,
         addToCart,
         updateQuantity,
+        clearCart: () => setCart([]),
+        recentlyViewed,
+        recordViewed,
         total,
         count,
       }}

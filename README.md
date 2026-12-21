@@ -1,6 +1,6 @@
 # ANTRIC
 
-ANTRIC is a fashion e-commerce storefront built with Creofox's standard stack. The first milestone includes the responsive homepage, campaign carousel, searchable and filterable catalog, product details, variant selection, browser-persisted guest wishlist and shopping bag, and a Neon Auth account foundation.
+ANTRIC is a fashion e-commerce portfolio showroom built with Creofox's standard stack. It demonstrates a full customer shopping journey and a store-management dashboard using interactive sample data. No live commerce account is required.
 
 ## Local development
 
@@ -11,11 +11,13 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The sample catalog works without credentials. To connect account access, copy `.env.example` to `.env.local` and configure a Neon Auth branch URL and secure cookie secret. Enable email/password signup and configure trusted origins in Neon. Never commit the actual environment file.
+Open [http://localhost:3000](http://localhost:3000). The showroom works without credentials. To explore the customer journey, use the sample account at `/account`, or add a garment to the bag and choose the demo account at checkout. The mobile OTP demo uses code `123456`. The staff showroom is available at `/admin` and shares browser-local order, return, coupon and support-ticket state with the customer experience.
+
+All checkout payments, delivery estimates, stock controls, ratings and orders shown in the showroom are examples. Sample email/password and phone fields are prefilled and no real payments or SMS are sent.
 
 ### Mobile OTP sign-in
 
-ANTRIC supports email-based registration and mobile OTP sign-in for returning customers with a linked, verified number. The account profile includes phone verification when mobile sign-in is enabled. The browser uses the Neon Auth SDK to request and verify codes.
+The portfolio mode demonstrates email and mobile sign-in using a prefilled demo account. For a future production project, configure `.env.local` with the Neon Auth branch URL and cookie secret. The retained Neon SDK integration supports email-based registration and mobile OTP sign-in for returning customers with a linked, verified number.
 
 To enable live SMS, turn on the Phone Authentication plugin in the Neon project and connect a verified `send.otp` webhook to the selected SMS provider. The webhook must also deliver any email OTP events it subscribes to. Once delivery is configured and tested, set `NEON_AUTH_PHONE_ENABLED=true` in the deployment environment. The provider and webhook integration remain to be selected and connected. See [Neon Phone Number](https://neon.com/docs/auth/guides/plugins/phone-number) and [Neon Auth webhooks](https://neon.com/docs/auth/guides/webhooks).
 
@@ -28,18 +30,18 @@ npx playwright install chromium
 npm test
 ```
 
-The tests exercise browsing, search, variant selection, cart persistence, wishlist, and responsive layout in desktop and mobile Chromium.
+The tests exercise browsing, search, variant selection, cart persistence, wishlist, sign-in options, demo checkout, admin fulfillment, returns and responsive layout in desktop and mobile Chromium.
 
 ## Deploy
 
 Connect this repository to Netlify using the existing `netlify.toml`. Set environment variables in the corresponding Netlify deployment context when the Neon services are available.
 
-## Milestone status
+## Portfolio features
 
-- Storefront preview with six illustrative products and original generated campaign/catalog photography in `public/images/`.
-- Guest browsing, navigation, campaign carousel, catalog filters, size states, wishlist and bag.
-- Neon Auth integration is ready for configuration and live authentication testing. Checkout intentionally stops before collecting payment while commerce services are pending.
-- Next milestone: move the catalog and stock into Neon PostgreSQL, build the admin and customer order flows, then connect payments, shipping, and transactional email with approved business settings.
+- Responsive storefront with six illustrative products, collection campaigns, search, filters, product detail, sample reviews, delivery estimate, wishlists, recently viewed items and persisted guest bag.
+- Customer account showroom with email/mobile methods, saved addresses, offers and coupons, checkout, sample payment methods, order confirmation, order tracking, sample invoices, cancellation and return/exchange requests.
+- Admin showroom with order metrics, fulfillment controls, catalog/stock previews, customers, coupons, campaign previews, returns, support tickets and CSV reports. Catalog edits are illustrative controls while order, coupon, return and support state is shared with the customer journey.
+- For a production client, the next stage is connecting Neon PostgreSQL and Neon Auth, real inventory, payment, shipping, email and operational services with approved business settings.
 
 Product names, prices, imagery and brand direction are sample content for review. Replace them with approved ANTRIC catalog and brand assets before opening the store for orders.
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AccountForm } from "@/components/account-form";
 import { PhoneOtpForm } from "@/components/phone-otp-form";
+import { DemoAccount } from "@/components/demo-account";
 import { getAuth } from "@/lib/auth";
 import { signOut } from "./actions";
 
@@ -22,7 +23,11 @@ export default async function AccountPage({
         <span>/</span>
         <span>Account</span>
       </p>
-      {session?.user ? (
+      {!auth ? (
+        <DemoAccount
+          returnTo={params.next === "/checkout" ? "/checkout" : "/account"}
+        />
+      ) : session?.user ? (
         <div className="account-shell">
           <h1>
             Welcome, {session.user.name}
