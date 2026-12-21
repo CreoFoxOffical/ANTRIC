@@ -13,6 +13,12 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). The sample catalog works without credentials. To connect account access, copy `.env.example` to `.env.local` and configure a Neon Auth branch URL and secure cookie secret. Enable email/password signup and configure trusted origins in Neon. Never commit the actual environment file.
 
+### Mobile OTP sign-in
+
+ANTRIC supports email-based registration and mobile OTP sign-in for returning customers with a linked, verified number. The account profile includes phone verification when mobile sign-in is enabled. The browser uses the Neon Auth SDK to request and verify codes.
+
+To enable live SMS, turn on the Phone Authentication plugin in the Neon project and connect a verified `send.otp` webhook to the selected SMS provider. The webhook must also deliver any email OTP events it subscribes to. Once delivery is configured and tested, set `NEON_AUTH_PHONE_ENABLED=true` in the deployment environment. The provider and webhook integration remain to be selected and connected. See [Neon Phone Number](https://neon.com/docs/auth/guides/plugins/phone-number) and [Neon Auth webhooks](https://neon.com/docs/auth/guides/webhooks).
+
 ## Checks
 
 ```sh

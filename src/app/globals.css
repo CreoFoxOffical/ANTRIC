@@ -1245,6 +1245,88 @@ h3 {
 .account-shell p {
   margin-bottom: 20px;
 }
+.auth-methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 12px;
+  background: var(--warm);
+  border: 1px solid var(--line);
+}
+.auth-methods button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--muted);
+  border: 1px solid transparent;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.auth-methods button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--line);
+}
+.auth-switch {
+  display: flex;
+  margin: 14px 0 8px;
+}
+.phone-auth-intro {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 750;
+}
+.phone-auth-intro svg {
+  color: var(--accent-dark);
+  flex-shrink: 0;
+}
+.phone-auth-notice {
+  margin: 0 0 17px;
+}
+.phone-input-hint,
+.phone-auth-footnote {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+.phone-auth-form .phone-auth-footnote {
+  margin: 0;
+}
+.phone-recipient {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.phone-success {
+  color: var(--accent-dark);
+  font-size: 13px;
+}
+.account-phone-section {
+  margin-top: 26px;
+}
+.account-phone-section h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.phone-auth-form .text-action:disabled {
+  color: var(--muted);
+}
 .auth-box {
   padding: 27px;
   border: 1px solid var(--line);

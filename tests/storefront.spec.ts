@@ -76,3 +76,31 @@ test("campaign navigation, catalog filters, and responsive width", async ({
     )
     .toBe(true);
 });
+
+test("account offers email and mobile sign-in", async ({ page }) => {
+  await page.goto("/account?next=/checkout", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("button", { name: "Email", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByLabel("Email address")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Mobile number", exact: true })
+    .click();
+  await expect(
+    page.getByLabel("Mobile number", { exact: false }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Send OTP", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Sign in to continue with your shopping bag."),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "New to ANTRIC? Create an account" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Join ANTRIC." }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Email address")).toBeVisible();
+  await expect(page.getByLabel("Full name")).toBeVisible();
+});
