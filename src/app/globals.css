@@ -115,25 +115,6 @@ h3 {
   letter-spacing: -0.025em;
   display: inline-block;
 }
-.announcement {
-  height: 35px;
-  padding: 0 16px;
-  background: #292c22;
-  color: #f6f6ec;
-  font-size: 11px;
-  font-weight: 650;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  text-align: center;
-}
-.announcement a {
-  color: #dce6a4;
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-}
 .site-header {
   position: sticky;
   top: 0;
@@ -1629,10 +1610,6 @@ h3 {
   }
 }
 @media (max-width: 440px) {
-  .announcement {
-    font-size: 10px;
-    gap: 7px;
-  }
   .header-inner {
     gap: 7px;
     height: 60px;

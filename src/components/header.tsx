@@ -54,12 +54,6 @@ export function Header() {
 
   return (
     <>
-      <div className="announcement">
-        Meet the new everyday edit.{" "}
-        <Link href="/shop?new=true">
-          Explore the drop <ArrowRight size={13} />
-        </Link>
-      </div>
       <header className="site-header">
         <div className="header-inner">
           <button
