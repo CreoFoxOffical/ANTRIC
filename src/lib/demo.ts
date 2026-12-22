@@ -62,6 +62,12 @@ export type DemoInventory = {
   productId: string;
   stock: number;
   active: boolean;
+  preview?: {
+    name: string;
+    price: number;
+    originalPrice?: number;
+    description: string;
+  };
 };
 export type DemoTicket = {
   id: string;

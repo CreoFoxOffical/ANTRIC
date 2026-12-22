@@ -9,6 +9,8 @@ export type Product = {
   price: number;
   originalPrice?: number;
   image: string;
+  gallery?: string[];
+  variantGroup?: string;
   sizes: string[];
   unavailable?: string[];
   description: string;
@@ -20,6 +22,7 @@ export type Product = {
 export const products: Product[] = [
   {
     id: "essential-oversized-tee",
+    variantGroup: "oversized-tee",
     name: "The Essential Oversized Tee",
     category: "T-shirts",
     audience: "Unisex",
@@ -29,6 +32,7 @@ export const products: Product[] = [
     price: 799,
     originalPrice: 1099,
     image: "/images/tee.webp",
+    gallery: ["/images/tee-detail.webp"],
     sizes: ["XS", "S", "M", "L", "XL"],
     unavailable: ["XS"],
     description:
@@ -38,6 +42,7 @@ export const products: Product[] = [
   },
   {
     id: "wide-leg-black-jeans",
+    variantGroup: "studio-wide-denim",
     name: "Studio Wide Leg Jeans",
     category: "Jeans",
     audience: "Women",
@@ -47,6 +52,7 @@ export const products: Product[] = [
     price: 1699,
     originalPrice: 2199,
     image: "/images/jeans.webp",
+    gallery: ["/images/jeans-detail.webp"],
     sizes: ["26", "28", "30", "32", "34"],
     unavailable: ["34"],
     description:
@@ -56,6 +62,7 @@ export const products: Product[] = [
   },
   {
     id: "utility-cargo",
+    variantGroup: "utility-cargo",
     name: "Utility Cargo Trousers",
     category: "Cargo pants",
     audience: "Men",
@@ -65,6 +72,7 @@ export const products: Product[] = [
     price: 1499,
     originalPrice: 1999,
     image: "/images/cargo.webp",
+    gallery: ["/images/cargo-detail.webp"],
     sizes: ["28", "30", "32", "34", "36"],
     description:
       "Relaxed through the leg with functional pockets and a comfortable waist. A utilitarian silhouette in earthy olive.",
@@ -81,6 +89,7 @@ export const products: Product[] = [
     fit: "Relaxed",
     price: 1199,
     image: "/images/shirt.webp",
+    gallery: ["/images/shirt-detail.webp"],
     sizes: ["XS", "S", "M", "L", "XL"],
     description:
       "A light, breathable button-down with a soft natural texture, designed to wear layered or on its own.",
@@ -89,6 +98,7 @@ export const products: Product[] = [
   },
   {
     id: "off-duty-hoodie",
+    variantGroup: "off-duty-hoodie",
     name: "Off Duty Hoodie",
     category: "Hoodies",
     audience: "Unisex",
@@ -98,6 +108,7 @@ export const products: Product[] = [
     price: 1799,
     originalPrice: 2299,
     image: "/images/hoodie.webp",
+    gallery: ["/images/hoodie-detail.webp"],
     sizes: ["S", "M", "L", "XL"],
     description:
       "An easy oversized hoodie with a generously cut hood, ribbed cuffs and soft brushed interior.",
@@ -114,6 +125,7 @@ export const products: Product[] = [
     price: 699,
     originalPrice: 899,
     image: "/images/top.webp",
+    gallery: ["/images/top-detail.webp"],
     sizes: ["XS", "S", "M", "L"],
     description:
       "A cropped rib-knit top with a close shape and soft touch. An uncomplicated piece that goes with everything.",
@@ -121,6 +133,7 @@ export const products: Product[] = [
   },
   {
     id: "slate-oversized-tee",
+    variantGroup: "oversized-tee",
     name: "The Slate Oversized Tee",
     category: "T-shirts",
     audience: "Unisex",
@@ -130,6 +143,7 @@ export const products: Product[] = [
     price: 899,
     originalPrice: 1199,
     image: "/images/slate-tee.webp",
+    gallery: ["/images/slate-tee-detail.webp"],
     sizes: ["XS", "S", "M", "L", "XL"],
     description:
       "A heavyweight washed-blue cotton tee with dropped shoulders and an easy, roomy shape.",
@@ -147,6 +161,7 @@ export const products: Product[] = [
     price: 1799,
     originalPrice: 2399,
     image: "/images/ecru-jeans.webp",
+    gallery: ["/images/ecru-jeans-detail.webp"],
     sizes: ["26", "28", "30", "32", "34"],
     description:
       "A high-rise straight-leg cut in soft ecru denim, made for a lighter take on everyday dressing.",
@@ -164,6 +179,7 @@ export const products: Product[] = [
     price: 1399,
     originalPrice: 1899,
     image: "/images/blue-jeans.webp",
+    gallery: ["/images/blue-jeans-detail.webp"],
     sizes: ["28", "30", "32", "34", "36"],
     unavailable: ["36"],
     description:
@@ -181,6 +197,7 @@ export const products: Product[] = [
     fit: "Fitted",
     price: 899,
     image: "/images/merlot-top.webp",
+    gallery: ["/images/merlot-top-detail.webp"],
     sizes: ["XS", "S", "M", "L"],
     description:
       "A fitted long-sleeve silhouette in rich merlot with a soft stretch-knit finish.",
@@ -198,6 +215,7 @@ export const products: Product[] = [
     price: 1499,
     originalPrice: 1899,
     image: "/images/beige-overshirt.webp",
+    gallery: ["/images/beige-overshirt-detail.webp"],
     sizes: ["S", "M", "L", "XL"],
     description:
       "Soft cotton canvas in a relaxed overshirt cut. An effortless layer for in-between days.",
@@ -214,6 +232,7 @@ export const products: Product[] = [
     fit: "Tailored",
     price: 2299,
     image: "/images/black-dress.webp",
+    gallery: ["/images/black-dress-detail.webp"],
     sizes: ["XS", "S", "M", "L", "XL"],
     description:
       "A clean sleeveless midi with a softly tailored shape, equally at home at work or after hours.",
@@ -231,6 +250,7 @@ export const products: Product[] = [
     price: 1899,
     originalPrice: 2499,
     image: "/images/charcoal-trousers.webp",
+    gallery: ["/images/charcoal-trousers-detail.webp"],
     sizes: ["28", "30", "32", "34", "36"],
     description:
       "A modern pleated trouser with an easy waist, a relaxed leg and a refined woven finish.",
@@ -247,6 +267,7 @@ export const products: Product[] = [
     price: 2199,
     originalPrice: 2799,
     image: "/images/moss-jacket.webp",
+    gallery: ["/images/moss-jacket-detail.webp"],
     sizes: ["XS", "S", "M", "L"],
     description:
       "An easy utility layer with practical pockets and a softly structured collar.",
@@ -264,6 +285,7 @@ export const products: Product[] = [
     price: 1499,
     originalPrice: 1899,
     image: "/images/cocoa-crewneck.webp",
+    gallery: ["/images/cocoa-crewneck-detail.webp"],
     sizes: ["S", "M", "L", "XL"],
     description:
       "A soft brushed sweatshirt in warm cocoa, with a dropped shoulder and classic rib finishes.",
@@ -279,6 +301,7 @@ export const products: Product[] = [
     fit: "Relaxed",
     price: 1299,
     image: "/images/breeze-shirt.webp",
+    gallery: ["/images/breeze-shirt-detail.webp"],
     sizes: ["XS", "S", "M", "L", "XL"],
     description:
       "A pale-blue cotton button-down with a relaxed drape and lightweight, breathable finish.",
@@ -295,6 +318,7 @@ export const products: Product[] = [
     price: 2499,
     originalPrice: 3199,
     image: "/images/city-bomber.webp",
+    gallery: ["/images/city-bomber-detail.webp"],
     sizes: ["S", "M", "L", "XL"],
     unavailable: ["XL"],
     description:
@@ -313,10 +337,68 @@ export const products: Product[] = [
     price: 1699,
     originalPrice: 2199,
     image: "/images/sand-trousers.webp",
+    gallery: ["/images/sand-trousers-detail.webp"],
     sizes: ["26", "28", "30", "32", "34"],
     description:
       "A softly tailored wide-leg trouser in warm sand, cut to sit high on the waist.",
     fabric: "Viscose twill blend",
+  },
+  {
+    id: "studio-indigo-jeans",
+    variantGroup: "studio-wide-denim",
+    name: "Studio Wide Leg Jeans — Indigo",
+    category: "Jeans",
+    audience: "Women",
+    color: "Indigo",
+    swatch: "#30465e",
+    fit: "Wide leg",
+    price: 1699,
+    originalPrice: 2199,
+    image: "/images/indigo-jeans.webp",
+    gallery: ["/images/indigo-jeans-detail.webp"],
+    sizes: ["26", "28", "30", "32", "34"],
+    description:
+      "Our high-rise wide-leg denim in a deep indigo wash, with an effortless shape and clean finish.",
+    fabric: "Cotton denim",
+    isNew: true,
+  },
+  {
+    id: "utility-cargo-sand",
+    variantGroup: "utility-cargo",
+    name: "Utility Cargo Trousers — Sand",
+    category: "Cargo pants",
+    audience: "Men",
+    color: "Beige",
+    swatch: "#bcac93",
+    fit: "Relaxed",
+    price: 1499,
+    originalPrice: 1999,
+    image: "/images/taupe-cargo.webp",
+    gallery: ["/images/taupe-cargo-detail.webp"],
+    sizes: ["28", "30", "32", "34", "36"],
+    description:
+      "Our utility cargo in a warm sandy taupe with practical pockets and a relaxed leg.",
+    fabric: "Cotton twill",
+    isNew: true,
+  },
+  {
+    id: "off-duty-hoodie-oat",
+    variantGroup: "off-duty-hoodie",
+    name: "Off Duty Hoodie — Oatmeal",
+    category: "Hoodies",
+    audience: "Unisex",
+    color: "Ivory",
+    swatch: "#e2d8c2",
+    fit: "Oversized",
+    price: 1799,
+    originalPrice: 2299,
+    image: "/images/oat-hoodie.webp",
+    gallery: ["/images/oat-hoodie-detail.webp"],
+    sizes: ["S", "M", "L", "XL"],
+    description:
+      "Our easy oversized hoodie in oatmeal, with a generously cut hood, ribbed cuffs and soft brushed interior.",
+    fabric: "Cotton fleece",
+    isNew: true,
   },
 ];
 
@@ -341,6 +423,7 @@ export const colors = [
   "Charcoal",
   "Brown",
   "Blue",
+  "Indigo",
   "Burgundy",
   "Beige",
 ];

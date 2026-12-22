@@ -8,6 +8,7 @@ export const metadata = {
   title: "Collections",
   description:
     "Explore ANTRIC's curated streetwear, denim, everyday essentials and modern tailoring collections.",
+  alternates: { canonical: "/collections" },
 };
 
 export default function CollectionsPage() {

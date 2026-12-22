@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -8,7 +7,6 @@ import {
   Heart,
   Ruler,
   ShoppingBag,
-  X,
   Truck,
   Star,
   Bell,
@@ -20,6 +18,7 @@ import { type Product, products, rupees } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
 import { useStore } from "./store";
 import { collections } from "@/lib/collections";
+import { ProductGallery } from "./product-gallery";
 
 export function ProductDetail({ product }: { product: Product }) {
   const router = useRouter();
@@ -27,13 +26,15 @@ export function ProductDetail({ product }: { product: Product }) {
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
   const [chart, setChart] = useState(false);
-  const [zoom, setZoom] = useState(false);
   const [pin, setPin] = useState("");
   const [delivery, setDelivery] = useState("");
   const [notify, setNotify] = useState(false);
   const { wishlist, toggleWishlist, addToCart, recordViewed, ready } =
     useStore();
   const saved = wishlist.includes(product.id);
+  const variants = product.variantGroup
+    ? products.filter((item) => item.variantGroup === product.variantGroup)
+    : [product];
   const collectionIds = new Set(
     collections
       .filter((collection) => collection.productIds.includes(product.id))
@@ -85,19 +86,7 @@ export function ProductDetail({ product }: { product: Product }) {
         <span>{product.name}</span>
       </p>
       <div className="detail-grid">
-        <button
-          className="detail-image"
-          aria-label="Enlarge product photograph"
-          onClick={() => setZoom(true)}
-        >
-          <Image
-            src={product.image}
-            alt={`${product.name} in ${product.color}`}
-            fill
-            priority
-            sizes="(max-width: 780px) 100vw, 55vw"
-          />
-        </button>
+        <ProductGallery product={product} />
         <div className="detail-info">
           <p className="small-label accent-label">
             {product.category} / {product.audience}
@@ -128,11 +117,19 @@ export function ProductDetail({ product }: { product: Product }) {
           <div className="variant-label">
             Color <span>{product.color}</span>
           </div>
-          <span
-            className="color-swatch"
-            title={product.color}
-            style={{ background: product.swatch }}
-          />
+          <div className="variant-swatches" aria-label="Available colors">
+            {variants.map((variant) => (
+              <Link
+                key={variant.id}
+                href={`/products/${variant.id}`}
+                aria-label={`View ${variant.color} color`}
+                aria-current={variant.id === product.id ? "page" : undefined}
+                title={variant.color}
+                className="color-swatch"
+                style={{ background: variant.swatch }}
+              />
+            ))}
+          </div>
           <div className="size-heading">
             <span>Choose size {size && <strong>{size}</strong>}</span>
             <button
@@ -340,34 +337,6 @@ export function ProductDetail({ product }: { product: Product }) {
           ))}
         </div>
       </section>
-      {zoom && (
-        <div
-          className="image-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Product photograph"
-          onClick={() => setZoom(false)}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") setZoom(false);
-          }}
-        >
-          <button
-            autoFocus
-            type="button"
-            aria-label="Close photograph"
-            className="icon-button"
-            onClick={() => setZoom(false)}
-          >
-            <X />
-          </button>
-          <Image
-            src={product.image}
-            alt={product.name}
-            width={900}
-            height={1100}
-          />
-        </div>
-      )}
     </main>
   );
 }

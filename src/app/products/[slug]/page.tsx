@@ -16,6 +16,14 @@ export async function generateMetadata({
   return {
     title: product?.name ?? "Product",
     description: product?.description,
+    ...(product && {
+      alternates: { canonical: `/products/${product.id}` },
+      openGraph: {
+        title: product.name,
+        description: product.description,
+        images: [product.image],
+      },
+    }),
   };
 }
 
@@ -27,5 +35,5 @@ export default async function ProductPage({
   const { slug } = await params;
   const product = products.find((item) => item.id === slug);
   if (!product) notFound();
-  return <ProductDetail product={product} />;
+  return <ProductDetail key={product.id} product={product} />;
 }

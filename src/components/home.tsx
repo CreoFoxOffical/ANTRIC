@@ -11,81 +11,32 @@ import {
   Repeat2,
   ShieldCheck,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { collectionHref, products } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
 import { useStore } from "./store";
 import { collections } from "@/lib/collections";
 import { CollectionCards } from "./collection-cards";
-
-const slides = [
-  {
-    image: "/images/campaign.webp",
-    style: "hero-campaign",
-    kicker: "THE NEW EVERYDAY EDIT",
-    title: (
-      <>
-        STYLE IN
-        <br />
-        MOTION<span>.</span>
-      </>
-    ),
-    description:
-      "Made to move with you. Discover fresh silhouettes, understated essentials and pieces worth wearing on repeat.",
-    href: "/shop?new=true",
-    label: "Shop new arrivals",
-  },
-  {
-    image: "/images/jeans.webp",
-    style: "hero-denim",
-    kicker: "THE DENIM EDIT",
-    title: (
-      <>
-        GO YOUR
-        <br />
-        OWN WAY<span>.</span>
-      </>
-    ),
-    description:
-      "Easy fits, confident silhouettes and an everyday pair that feels like you.",
-    href: "/shop?category=Jeans",
-    label: "Shop denim",
-  },
-  {
-    image: "/images/hoodie.webp",
-    style: "hero-hoodie",
-    kicker: "OFF-DUTY ESSENTIALS",
-    title: (
-      <>
-        MAKE IT
-        <br />
-        YOUR DAY<span>.</span>
-      </>
-    ),
-    description:
-      "Comfort-led layers for slow mornings, late nights and everything in between.",
-    href: "/shop?category=Hoodies",
-    label: "Shop hoodies",
-  },
-];
+import { campaignStatus, initialCampaigns } from "@/lib/campaigns";
+import { useDemo } from "./demo-provider";
 
 const edits = [
   {
     name: "The essentials",
     description: "T-shirts",
-    image: "/images/tee.webp",
+    image: "/images/home-essentials.webp",
     href: collectionHref("T-shirts"),
   },
   {
     name: "Denim days",
     description: "Jeans",
-    image: "/images/jeans.webp",
+    image: "/images/home-denim-edit.webp",
     href: collectionHref("Jeans"),
   },
   {
     name: "Utility mode",
     description: "Cargo pants",
-    image: "/images/cargo.webp",
+    image: "/images/home-utility.webp",
     href: collectionHref("Cargo pants"),
   },
 ];
@@ -105,12 +56,26 @@ function categoryDiscount(category: string) {
 
 export function Home() {
   const { recentlyViewed } = useStore();
+  const { campaigns } = useDemo();
+  const published = campaigns.filter(
+    (campaign) => campaignStatus(campaign) === "Active",
+  );
+  const slides = published.length ? published : [initialCampaigns[0]];
+  const recentProducts = recentlyViewed
+    .slice(0, 4)
+    .flatMap((id) => products.filter((product) => product.id === id));
+  const recentIds = new Set(recentProducts.map((product) => product.id));
+  const featuredProducts = products
+    .filter((product) => product.isNew && !recentIds.has(product.id))
+    .slice(0, 8);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const slide = slides[active];
+  const activeIndex = active % slides.length;
+  const slide = slides[activeIndex];
   useEffect(() => {
     if (
+      slides.length < 2 ||
       paused ||
       hovered ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -121,7 +86,7 @@ export function Home() {
       8000,
     );
     return () => window.clearInterval(timer);
-  }, [paused, hovered]);
+  }, [paused, hovered, slides.length]);
 
   return (
     <main>
@@ -143,7 +108,7 @@ export function Home() {
             src={slide.image}
             alt="ANTRIC fashion collection"
             fill
-            priority={active === 0}
+            priority={activeIndex === 0}
             sizes="100vw"
           />
         </Link>
@@ -152,7 +117,21 @@ export function Home() {
             <span />
             {slide.kicker}
           </p>
-          <h1>{slide.title}</h1>
+          <h1>
+            {slide.headline.split("\n").map((line, index) => (
+              <Fragment key={index}>
+                {index > 0 && <br />}
+                {line.endsWith(".") ? (
+                  <>
+                    {line.slice(0, -1)}
+                    <span>.</span>
+                  </>
+                ) : (
+                  line
+                )}
+              </Fragment>
+            ))}
+          </h1>
           <p className="hero-description">{slide.description}</p>
           <Link className="button button-dark" href={slide.href}>
             {slide.label}
@@ -164,9 +143,9 @@ export function Home() {
             {slides.map((_, index) => (
               <button
                 key={index}
-                className={index === active ? "active" : ""}
+                className={index === activeIndex ? "active" : ""}
                 aria-label={`Show collection ${index + 1}`}
-                aria-current={index === active ? "true" : undefined}
+                aria-current={index === activeIndex ? "true" : undefined}
                 onClick={() => setActive(index)}
               />
             ))}
@@ -185,7 +164,7 @@ export function Home() {
             type="button"
             aria-label="Previous collection"
             onClick={() =>
-              setActive((active + slides.length - 1) % slides.length)
+              setActive((activeIndex + slides.length - 1) % slides.length)
             }
           >
             <ChevronLeft />
@@ -193,7 +172,7 @@ export function Home() {
           <button
             type="button"
             aria-label="Next collection"
-            onClick={() => setActive((active + 1) % slides.length)}
+            onClick={() => setActive((activeIndex + 1) % slides.length)}
           >
             <ChevronRight />
           </button>
@@ -251,19 +230,16 @@ export function Home() {
           </Link>
         </div>
         <div className="products-grid">
-          {products
-            .filter((product) => product.isNew)
-            .slice(0, 8)
-            .map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
       </section>
       <section className="editorial section-wrap">
         <div className="editorial-photo">
           <Image
-            src="/images/hoodie.webp"
-            alt="Charcoal hoodie, off-duty collection"
+            src="/images/home-editorial.webp"
+            alt="ANTRIC neutral layers, styled for everyday wear"
             fill
             sizes="(max-width: 700px) 100vw, 52vw"
           />
@@ -300,7 +276,7 @@ export function Home() {
           )}
         />
       </section>
-      {recentlyViewed.length > 0 && (
+      {recentProducts.length > 0 && (
         <section className="section-wrap new-section">
           <div className="section-heading">
             <div>
@@ -314,12 +290,9 @@ export function Home() {
             </Link>
           </div>
           <div className="products-grid">
-            {recentlyViewed.slice(0, 4).map((id) => {
-              const product = products.find((item) => item.id === id);
-              return product ? (
-                <ProductCard key={id} product={product} />
-              ) : null;
-            })}
+            {recentProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
           </div>
         </section>
       )}

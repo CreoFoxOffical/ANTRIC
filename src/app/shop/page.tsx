@@ -1,6 +1,6 @@
 import { CatalogView } from "@/components/catalog-view";
 
-export const metadata = { title: "Shop" };
+export const metadata = { title: "Shop", alternates: { canonical: "/shop" } };
 
 export default async function ShopPage({
   searchParams,

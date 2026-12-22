@@ -26,6 +26,7 @@ import {
   couponDiscount,
 } from "@/lib/demo";
 import { useStore } from "./store";
+import { initialCampaigns, type Campaign } from "@/lib/campaigns";
 
 type DemoState = {
   profile: DemoProfile | null;
@@ -34,6 +35,7 @@ type DemoState = {
   inventory: DemoInventory[];
   offers: DemoOffer[];
   tickets: DemoTicket[];
+  campaigns: Campaign[];
 };
 
 type DemoContext = DemoState & {
@@ -52,6 +54,7 @@ type DemoContext = DemoState & {
   requestReturn: (id: string, request: ReturnRequest) => void;
   updateReturn: (id: string, status: ReturnRequest["status"]) => void;
   updateInventory: (record: DemoInventory) => void;
+  updateCampaign: (campaign: Campaign) => void;
   updateOffer: (code: string, active: boolean) => void;
   submitTicket: (subject: string, detail: string) => string;
   resolveTicket: (id: string) => void;
@@ -64,6 +67,7 @@ function createState(): DemoState {
     orders: initialOrders(),
     inventory: initialInventory,
     offers: initialOffers,
+    campaigns: initialCampaigns,
     tickets: [
       {
         id: "SUP-1042",
@@ -107,6 +111,21 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         );
         setState({
           ...saved,
+          campaigns: initialCampaigns.map((campaign) => {
+            const previous = Array.isArray(saved.campaigns)
+              ? saved.campaigns.find(
+                  (item: Campaign) => item.id === campaign.id,
+                )
+              : undefined;
+            return previous
+              ? {
+                  ...campaign,
+                  ...previous,
+                  image: campaign.image,
+                  style: campaign.style,
+                }
+              : campaign;
+          }),
           inventory: [...saved.inventory, ...newInventory],
           orders: [...saved.orders, ...newSamples].sort((a, b) =>
             b.date.localeCompare(a.date),
@@ -243,6 +262,13 @@ export function DemoProvider({ children }: { children: ReactNode }) {
             ...previous,
             inventory: previous.inventory.map((item) =>
               item.productId === record.productId ? record : item,
+            ),
+          })),
+        updateCampaign: (campaign) =>
+          setState((previous) => ({
+            ...previous,
+            campaigns: previous.campaigns.map((item) =>
+              item.id === campaign.id ? campaign : item,
             ),
           })),
         updateOffer: (code, active) =>

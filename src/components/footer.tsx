@@ -28,6 +28,8 @@ export function Footer() {
           <Link href="/account/orders">Track orders</Link>
           <Link href="/wishlist">Wishlist</Link>
           <Link href="/help">Contact & delivery</Link>
+          <Link href="/policies/shipping">Shipping & delivery</Link>
+          <Link href="/policies/returns">Returns & exchanges</Link>
         </div>
         <div>
           <h3>ANTRIC</h3>
@@ -40,6 +42,8 @@ export function Footer() {
           <Link href="/admin">
             Admin showroom <ArrowUpRight size={13} />
           </Link>
+          <Link href="/policies/privacy">Privacy</Link>
+          <Link href="/policies/terms">Terms of use</Link>
         </div>
       </div>
       <div className="footer-bottom">

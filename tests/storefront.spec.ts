@@ -1,5 +1,108 @@
 import { expect, test } from "@playwright/test";
 
+test("homepage photography is distinctive across sections and slides", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const imagePaths = () =>
+    page.locator("main img").evaluateAll((images) =>
+      images.map((image) => {
+        const url = new URL((image as HTMLImageElement).src);
+        return url.searchParams.get("url") ?? url.pathname;
+      }),
+    );
+  const heroPath = () =>
+    page.locator(".hero-image img").evaluate((image) => {
+      const url = new URL((image as HTMLImageElement).src);
+      return url.searchParams.get("url") ?? url.pathname;
+    });
+  const allPhotos = await imagePaths();
+  expect(new Set(allPhotos).size).toBe(allPhotos.length);
+  for (let index = 0; index < 2; index++) {
+    await page.getByRole("button", { name: "Next collection" }).click();
+    const image = await heroPath();
+    expect(allPhotos).not.toContain(image);
+    allPhotos.push(image);
+  }
+  await page.goto("/products/essential-oversized-tee");
+  await expect(
+    page.getByRole("heading", { name: "The Essential Oversized Tee" }),
+  ).toBeVisible();
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Recently viewed." }),
+  ).toBeVisible();
+  const withRecent = await imagePaths();
+  expect(new Set(withRecent).size).toBe(withRecent.length);
+});
+
+test("product gallery and color variant select the correct item", async ({
+  page,
+}) => {
+  await page.goto("/products/wide-leg-black-jeans");
+  await page.getByRole("button", { name: "View product photo 2" }).click();
+  await expect(page.locator(".detail-image img")).toHaveAttribute(
+    "alt",
+    "Studio Wide Leg Jeans in Black, view 2",
+  );
+  await page
+    .getByRole("button", { name: "Enlarge product photograph" })
+    .click();
+  await expect(
+    page.getByRole("dialog", { name: "Product photograph" }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("link", { name: "View Indigo color" }).click();
+  await expect(page).toHaveURL(/studio-indigo-jeans/);
+  await expect(
+    page.getByRole("button", { name: "View product photo 1" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "28", exact: true }).click();
+  await page.getByRole("button", { name: "Add to bag" }).click();
+  await page.getByRole("link", { name: "View your bag" }).click();
+  await expect(page.getByText("Indigo · Size 28")).toBeVisible();
+});
+
+test("store manager edits product and homepage campaign previews", async ({
+  page,
+}) => {
+  await page.goto("/admin");
+  await page.getByRole("button", { name: "Products", exact: true }).click();
+  await page
+    .getByRole("button", {
+      name: "Edit The Essential Oversized Tee",
+      exact: true,
+    })
+    .click();
+  const editor = page.getByRole("dialog", {
+    name: "Edit The Essential Oversized Tee",
+  });
+  await editor.getByLabel("Product name").fill("Essential Tee Preview");
+  await editor.getByLabel("Sale price").fill("899");
+  await editor.getByRole("button", { name: "Save product" }).click();
+  await expect(
+    page.getByText("Essential Tee Preview", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Campaigns", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Edit campaign The new everyday edit" })
+    .click();
+  const campaignEditor = page.getByRole("dialog", { name: "Edit campaign" });
+  await campaignEditor.getByLabel("Headline").fill("EVERYDAY\nSTYLE.");
+  await campaignEditor.getByRole("button", { name: "Save campaign" }).click();
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "EVERYDAY STYLE." }),
+  ).toBeVisible();
+  await page
+    .getByRole("link", { name: "Returns & exchanges", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Returns & exchanges." }),
+  ).toBeVisible();
+});
+
 test("guest search, wishlist, variant selection and persistent cart", async ({
   page,
 }) => {
@@ -59,7 +162,7 @@ test("campaign navigation, catalog filters, and responsive width", async ({
     .getByRole("link", { name: "Shop denim", exact: true })
     .last()
     .click();
-  await expect(page.locator(".product-card")).toHaveCount(3);
+  await expect(page.locator(".product-card")).toHaveCount(4);
   if (await page.getByRole("button", { name: "Filters" }).isVisible())
     await page.getByRole("button", { name: "Filters" }).click();
   await page.getByLabel("Black", { exact: true }).check();
@@ -86,7 +189,7 @@ test("collection discovery, shareable filters and quick add", async ({
   await expect(
     page.getByRole("heading", { name: "Denim days." }),
   ).toBeVisible();
-  await expect(page.locator(".product-card")).toHaveCount(3);
+  await expect(page.locator(".product-card")).toHaveCount(4);
   if (await page.getByRole("button", { name: "Filters" }).isVisible())
     await page.getByRole("button", { name: "Filters" }).click();
   await page.getByLabel("Blue", { exact: true }).check();

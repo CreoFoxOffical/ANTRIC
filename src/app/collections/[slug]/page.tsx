@@ -12,6 +12,14 @@ export async function generateMetadata({
   return {
     title: collection?.title ?? "Collection",
     description: collection?.description,
+    ...(collection && {
+      alternates: { canonical: `/collections/${collection.slug}` },
+      openGraph: {
+        title: collection.title,
+        description: collection.description,
+        images: [collection.image],
+      },
+    }),
   };
 }
 

@@ -31,6 +31,8 @@ import {
 } from "@/lib/demo";
 import { useDemo } from "./demo-provider";
 import { StatusBadge } from "./demo-orders";
+import { campaignStatus } from "@/lib/campaigns";
+import { EditCampaign, EditProduct } from "./admin-editors";
 
 const sections = [
   { name: "Overview", icon: LayoutDashboard },
@@ -51,7 +53,6 @@ export function AdminDashboard() {
   const [section, setSection] = useState<Section>("Overview");
   const [query, setQuery] = useState("");
   const [orderFilter, setOrderFilter] = useState("");
-  const [campaigns, setCampaigns] = useState([true, true, true]);
   if (!demo.ready)
     return <main className="admin-loading">Loading showroom dashboard…</main>;
   const validOrders = demo.orders.filter(
@@ -76,7 +77,7 @@ export function AdminDashboard() {
     const product = products.find((item) => item.id === record.productId);
     return (
       !!product &&
-      `${product.name} ${product.category}`
+      `${record.preview?.name ?? product.name} ${product.category}`
         .toLowerCase()
         .includes(query.toLowerCase())
     );
@@ -359,7 +360,9 @@ export function AdminDashboard() {
                                 height={54}
                               />
                               <div>
-                                <strong>{product.name}</strong>
+                                <strong>
+                                  {record.preview?.name ?? product.name}
+                                </strong>
                                 <small>
                                   {product.color} · {product.sizes.length} sizes
                                 </small>
@@ -367,7 +370,9 @@ export function AdminDashboard() {
                             </div>
                           </td>
                           <td>{product.category}</td>
-                          <td>{rupees(product.price)}</td>
+                          <td>
+                            {rupees(record.preview?.price ?? product.price)}
+                          </td>
                           <td>
                             {section === "Inventory" ? (
                               <input
@@ -413,12 +418,18 @@ export function AdminDashboard() {
                               {record.active ? "Unpublish" : "Publish"}
                             </button>
                             {section === "Products" && (
-                              <Link
-                                className="admin-preview-link"
-                                href={`/products/${product.id}`}
-                              >
-                                Preview <ArrowUpRight size={13} />
-                              </Link>
+                              <>
+                                <EditProduct
+                                  product={product}
+                                  record={record}
+                                />
+                                <Link
+                                  className="admin-preview-link"
+                                  href={`/products/${product.id}`}
+                                >
+                                  Storefront sample <ArrowUpRight size={13} />
+                                </Link>
+                              </>
                             )}
                           </td>
                         </tr>
@@ -498,62 +509,59 @@ export function AdminDashboard() {
             </div>
           )}
           {section === "Campaigns" && (
-            <div className="admin-card-grid">
-              {[
-                {
-                  title: "The new everyday edit",
-                  image: "/images/campaign.webp",
-                  href: "/shop?new=true",
-                },
-                {
-                  title: "The denim edit",
-                  image: "/images/jeans.webp",
-                  href: "/shop?category=Jeans",
-                },
-                {
-                  title: "Off-duty essentials",
-                  image: "/images/hoodie.webp",
-                  href: "/shop?category=Hoodies",
-                },
-              ].map((campaign, index) => (
-                <section
-                  key={campaign.title}
-                  className="admin-panel campaign-admin-card"
-                >
-                  <div className="campaign-preview">
-                    <Image
-                      src={campaign.image}
-                      alt={campaign.title}
-                      fill
-                      sizes="(max-width: 700px) 100vw, 30vw"
-                    />
-                  </div>
-                  <div className="panel-heading">
-                    <h2>{campaign.title}</h2>
-                    <StatusBadge
-                      status={campaigns[index] ? "Active" : "Paused"}
-                    />
-                  </div>
-                  <div className="inline-actions">
-                    <button
-                      className="button button-outline"
-                      onClick={() =>
-                        setCampaigns((previous) =>
-                          previous.map((active, item) =>
-                            item === index ? !active : active,
-                          ),
-                        )
-                      }
-                    >
-                      {campaigns[index] ? "Pause preview" : "Activate preview"}
-                    </button>
-                    <Link href={campaign.href} className="text-action">
-                      Landing page <ArrowUpRight size={14} />
-                    </Link>
-                  </div>
-                </section>
-              ))}
-            </div>
+            <>
+              <p className="muted admin-note">
+                Schedule and edit homepage campaigns. When all campaigns are
+                inactive, the original everyday campaign is shown.
+              </p>
+              <div className="admin-card-grid">
+                {demo.campaigns.map((campaign) => (
+                  <section
+                    key={campaign.id}
+                    className="admin-panel campaign-admin-card"
+                  >
+                    <div className="campaign-preview">
+                      <Image
+                        src={campaign.image}
+                        alt={campaign.name}
+                        fill
+                        sizes="(max-width: 700px) 100vw, 30vw"
+                      />
+                    </div>
+                    <div className="panel-heading">
+                      <h2>{campaign.name}</h2>
+                      <StatusBadge status={campaignStatus(campaign)} />
+                    </div>
+                    <p>{campaign.headline.replace(/\n/g, " ")}</p>
+                    {(campaign.startsOn || campaign.endsOn) && (
+                      <p className="muted">
+                        {campaign.startsOn || "Now"} –{" "}
+                        {campaign.endsOn || "Ongoing"}
+                      </p>
+                    )}
+                    <div className="inline-actions">
+                      <button
+                        className="button button-outline"
+                        onClick={() =>
+                          demo.updateCampaign({
+                            ...campaign,
+                            active: !campaign.active,
+                          })
+                        }
+                      >
+                        {campaign.active
+                          ? "Pause campaign"
+                          : "Activate campaign"}
+                      </button>
+                      <EditCampaign campaign={campaign} />
+                      <Link href={campaign.href} className="text-action">
+                        Landing page <ArrowUpRight size={14} />
+                      </Link>
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </>
           )}
           {section === "Returns" && (
             <section className="admin-panel">

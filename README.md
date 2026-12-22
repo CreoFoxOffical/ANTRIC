@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The showroom works without credentials. To explore the customer journey, use the sample account at `/account`, or add a garment to the bag and choose the demo account at checkout. The mobile OTP demo uses code `123456`. The staff showroom is available at `/admin` and shares browser-local order, return, coupon and support-ticket state with the customer experience.
+Open [http://localhost:3000](http://localhost:3000). The showroom works without credentials. To explore the customer journey, use the sample account at `/account`, or add a garment to the bag and choose the demo account at checkout. The mobile OTP demo uses code `123456`. The staff showroom is available at `/admin` and shares browser-local order, return, coupon, campaign and support-ticket state with the customer experience.
 
 All checkout payments, delivery estimates, stock controls, ratings and orders shown in the showroom are examples. Sample email/password and phone fields are prefilled and no real payments or SMS are sent.
 
@@ -30,17 +30,18 @@ npx playwright install chromium
 npm test
 ```
 
-The tests exercise browsing, collection navigation, search, shareable filters, quick-add and variant selection, cart persistence, wishlist, sign-in options, demo checkout, admin fulfillment, returns and responsive layout in desktop and mobile Chromium.
+The tests exercise browsing, homepage image uniqueness, collection navigation, search, shareable filters, product galleries and color variants, quick-add, cart persistence, wishlist, sign-in options, demo checkout, admin product and campaign editing, fulfillment, returns, policy pages and responsive layout in desktop and mobile Chromium.
 
 ## Deploy
 
-Connect this repository to Netlify using the existing `netlify.toml`. Set environment variables in the corresponding Netlify deployment context when the Neon services are available.
+The Creofox preview project is [antric-creofox](https://antric-creofox.netlify.app). The existing `netlify.toml` configures the Next.js build. Set `NEXT_PUBLIC_SITE_URL` to the public site URL for canonical links, social previews and the sitemap. Configure the remaining environment variables when the Neon services are available.
 
 ## Portfolio features
 
-- Responsive storefront with 18 illustrative garments, five curated collection pages, multi-select and shareable filters, budget-aware search, trending suggestions, quick-add size selection, product detail, sample reviews, delivery estimate, wishlists, recently viewed items and persisted guest bag.
+- Responsive storefront with 21 illustrative garments, distinctive homepage campaign and collection photography, five curated collection pages, multi-select and shareable filters, budget-aware search, trending suggestions, quick-add size selection, product galleries and color variants, sample reviews, delivery estimate, wishlists, recently viewed items and persisted guest bag.
 - Customer account showroom with email/mobile methods, saved addresses, offers and coupons, checkout, sample payment methods, order confirmation, order tracking, sample invoices, cancellation and return/exchange requests.
-- Admin showroom with order metrics, fulfillment controls, catalog/stock previews, customers, coupons, campaign previews, returns, support tickets and CSV reports. Catalog edits are illustrative controls while order, coupon, return and support state is shared with the customer journey.
+- Admin showroom with order metrics, fulfillment controls, sample product editing and stock previews, customers, coupons, editable and schedulable homepage campaigns, returns, support tickets and CSV reports. Catalog edits update the browser-local admin preview. Campaign, order, coupon, return and support state is shared with the customer journey.
+- Sample shipping, returns, privacy and terms pages, branded site icon, social sharing preview, canonical links, robots.txt and sitemap.
 - For a production client, the next stage is connecting Neon PostgreSQL and Neon Auth, real inventory, payment, shipping, email and operational services with approved business settings.
 
 Product names, prices, imagery and brand direction are sample content for review. Replace them with approved ANTRIC catalog and brand assets before opening the store for orders.
@@ -50,3 +51,5 @@ Product names, prices, imagery and brand direction are sample content for review
 The campaign and catalog images were created with the built-in image generation tool and exported as compressed WebP files. The campaign prompt called for two South Asian fashion models in ivory and charcoal streetwear, staggered poses, a sunlit textured concrete studio, warm neutrals, natural textile detail, models on the right and space for the storefront headline on the left. The catalog prompt called for a six-frame studio contact sheet of an ivory oversized tee, black wide-leg jeans, olive cargo pants, white linen shirt, charcoal hoodie and brown ribbed top, using consistent warm-gray backgrounds and soft directional light. Both prompts excluded text, logos and watermarks.
 
 The expanded assortment adds two six-frame studio contact sheets with the same photographic direction: slate oversized tee, ecru and relaxed blue jeans, merlot long-sleeve top, beige canvas overshirt, black midi dress, charcoal pleated trousers, moss utility jacket, cocoa crewneck, pale-blue shirt, black city bomber and sand wide-leg trousers. The frames are saved individually under `public/images/` as WebP product assets.
+
+The homepage refresh adds separate denim and hoodie campaign photographs, a six-frame outdoor editorial contact sheet for category and collection tiles, and a neutral-layer editorial feature. Image prompts specified distinct locations, poses and outfits, natural light, editorial fashion photography and no lettering or logos. Product-gallery prompts used the original studio contact sheets as references for coordinated alternate angles and a separate six-frame sheet for indigo denim, sand cargos and oatmeal hoodies. Homepage and gallery assets are optimized WebP files in `public/images/`.
