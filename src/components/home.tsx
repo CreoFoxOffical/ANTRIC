@@ -15,6 +15,8 @@ import { useEffect, useState } from "react";
 import { collectionHref, products } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
 import { useStore } from "./store";
+import { collections } from "@/lib/collections";
+import { CollectionCards } from "./collection-cards";
 
 const slides = [
   {
@@ -251,6 +253,7 @@ export function Home() {
         <div className="products-grid">
           {products
             .filter((product) => product.isNew)
+            .slice(0, 8)
             .map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -280,6 +283,22 @@ export function Home() {
             Explore the collection <ArrowUpRight size={18} />
           </Link>
         </div>
+      </section>
+      <section className="section-wrap home-collections">
+        <div className="section-heading">
+          <div>
+            <p className="small-label accent-label">CURATED COLLECTIONS</p>
+            <h2>Dress for your day.</h2>
+          </div>
+          <Link className="underlined-link" href="/collections">
+            Explore all edits <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <CollectionCards
+          items={collections.filter((collection) =>
+            ["streetwear", "tailoring", "weekend"].includes(collection.slug),
+          )}
+        />
       </section>
       {recentlyViewed.length > 0 && (
         <section className="section-wrap new-section">

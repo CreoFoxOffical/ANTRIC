@@ -99,8 +99,15 @@ export function DemoProvider({ children }: { children: ReactNode }) {
           (sample) =>
             !saved.orders.some((order: DemoOrder) => order.id === sample.id),
         );
+        const newInventory = initialInventory.filter(
+          (sample) =>
+            !saved.inventory.some(
+              (record: DemoInventory) => record.productId === sample.productId,
+            ),
+        );
         setState({
           ...saved,
+          inventory: [...saved.inventory, ...newInventory],
           orders: [...saved.orders, ...newSamples].sort((a, b) =>
             b.date.localeCompare(a.date),
           ),

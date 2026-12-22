@@ -19,6 +19,7 @@ import { useEffect, useState } from "react";
 import { type Product, products, rupees } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
 import { useStore } from "./store";
+import { collections } from "@/lib/collections";
 
 export function ProductDetail({ product }: { product: Product }) {
   const router = useRouter();
@@ -33,6 +34,24 @@ export function ProductDetail({ product }: { product: Product }) {
   const { wishlist, toggleWishlist, addToCart, recordViewed, ready } =
     useStore();
   const saved = wishlist.includes(product.id);
+  const collectionIds = new Set(
+    collections
+      .filter((collection) => collection.productIds.includes(product.id))
+      .flatMap((collection) => collection.productIds),
+  );
+  const related = products
+    .filter((item) => item.id !== product.id)
+    .sort((a, b) => {
+      const score = (item: Product) =>
+        Number(collectionIds.has(item.id)) * 4 +
+        Number(
+          item.audience === product.audience || item.audience === "Unisex",
+        ) *
+          2 +
+        Number(item.category !== product.category);
+      return score(b) - score(a);
+    })
+    .slice(0, 4);
   useEffect(() => {
     if (ready) recordViewed(product.id);
   }, [product.id, ready, recordViewed]);
@@ -316,12 +335,9 @@ export function ProductDetail({ product }: { product: Product }) {
           </Link>
         </div>
         <div className="products-grid">
-          {products
-            .filter((item) => item.id !== product.id)
-            .slice(0, 4)
-            .map((item) => (
-              <ProductCard product={item} key={item.id} />
-            ))}
+          {related.map((item) => (
+            <ProductCard product={item} key={item.id} />
+          ))}
         </div>
       </section>
       {zoom && (

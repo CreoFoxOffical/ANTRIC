@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 import {
   ArrowRight,
@@ -12,14 +13,19 @@ import {
   X,
 } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { collectionHref, products, searchProducts } from "@/lib/catalog";
+import {
+  collectionHref,
+  products,
+  rupees,
+  searchProducts,
+} from "@/lib/catalog";
 import { useStore } from "./store";
 
 const nav = [
   { label: "New arrivals", href: "/shop?new=true" },
   { label: "Men", href: collectionHref("Men") },
   { label: "Women", href: collectionHref("Women") },
-  { label: "Collections", href: "/shop" },
+  { label: "Collections", href: "/collections" },
   { label: "Sale", href: "/shop?sale=true" },
 ];
 
@@ -36,10 +42,14 @@ export function Header() {
 
   function search(event: FormEvent) {
     event.preventDefault();
-    if (!query.trim()) return;
+    runSearch(query);
+  }
+  function runSearch(term: string) {
+    if (!term.trim()) return;
+    setQuery(term);
     setSearchOpen(false);
     setMenuOpen(false);
-    router.push(`/shop?q=${encodeURIComponent(query.trim())}`);
+    router.push(`/shop?q=${encodeURIComponent(term.trim())}`);
   }
 
   return (
@@ -165,6 +175,27 @@ export function Header() {
               </button>
             </form>
             <div className="search-suggestions">
+              {!query.trim() && (
+                <div className="search-trends">
+                  <p className="small-label">TRENDING SEARCHES</p>
+                  <div>
+                    {[
+                      "Oversized tee",
+                      "Blue jeans",
+                      "Denim under 1500",
+                      "Jackets",
+                    ].map((term) => (
+                      <button
+                        key={term}
+                        type="button"
+                        onClick={() => runSearch(term)}
+                      >
+                        {term}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <p className="small-label">
                 {query.trim() ? "Matching products" : "Popular right now"}
               </p>
@@ -175,7 +206,20 @@ export function Header() {
                     key={product.id}
                     onClick={() => setSearchOpen(false)}
                   >
-                    <span>{product.name}</span>
+                    <span className="search-product">
+                      <Image
+                        src={product.image}
+                        alt=""
+                        width={47}
+                        height={52}
+                      />
+                      <span>
+                        <strong>{product.name}</strong>
+                        <small>
+                          {product.color} · {rupees(product.price)}
+                        </small>
+                      </span>
+                    </span>
                     <ArrowRight size={15} />
                   </Link>
                 ))
@@ -183,6 +227,14 @@ export function Header() {
                 <p className="muted">
                   No matching products. Try a color or category.
                 </p>
+              )}
+              {query.trim() && suggestions.length > 0 && (
+                <button
+                  className="text-action search-all-results"
+                  onClick={() => runSearch(query)}
+                >
+                  View all matching pieces <ArrowRight size={16} />
+                </button>
               )}
             </div>
           </div>

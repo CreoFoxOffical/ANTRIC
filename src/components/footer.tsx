@@ -17,6 +17,7 @@ export function Footer() {
         <div>
           <h3>Explore</h3>
           <Link href="/shop?new=true">New arrivals</Link>
+          <Link href="/collections">Collections</Link>
           <Link href="/shop?audience=Men">Men</Link>
           <Link href="/shop?audience=Women">Women</Link>
           <Link href="/shop?sale=true">Sale</Link>

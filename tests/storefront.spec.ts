@@ -59,12 +59,13 @@ test("campaign navigation, catalog filters, and responsive width", async ({
     .getByRole("link", { name: "Shop denim", exact: true })
     .last()
     .click();
-  await expect(page.locator(".product-card")).toHaveCount(1);
+  await expect(page.locator(".product-card")).toHaveCount(3);
   if (await page.getByRole("button", { name: "Filters" }).isVisible())
     await page.getByRole("button", { name: "Filters" }).click();
   await page.getByLabel("Black", { exact: true }).check();
   await expect(page.locator(".product-card")).toHaveCount(1);
   await page.getByLabel("White", { exact: true }).check();
+  await page.getByLabel("Black", { exact: true }).uncheck();
   await expect(
     page.getByRole("heading", { name: "No pieces found." }),
   ).toBeVisible();
@@ -75,6 +76,48 @@ test("campaign navigation, catalog filters, and responsive width", async ({
       ),
     )
     .toBe(true);
+});
+
+test("collection discovery, shareable filters and quick add", async ({
+  page,
+}) => {
+  await page.goto("/collections", { waitUntil: "domcontentloaded" });
+  await page.getByRole("link", { name: /Denim days/ }).click();
+  await expect(
+    page.getByRole("heading", { name: "Denim days." }),
+  ).toBeVisible();
+  await expect(page.locator(".product-card")).toHaveCount(3);
+  if (await page.getByRole("button", { name: "Filters" }).isVisible())
+    await page.getByRole("button", { name: "Filters" }).click();
+  await page.getByLabel("Blue", { exact: true }).check();
+  await expect(page.locator(".product-card")).toHaveCount(1);
+  await expect(page).toHaveURL(/color=Blue/);
+  await page.reload();
+  await expect(page.locator(".product-card")).toHaveCount(1);
+  await page
+    .getByRole("button", { name: "Quick add Relaxed Blue Denim" })
+    .click();
+  const dialog = page.getByRole("dialog", {
+    name: "Quick add Relaxed Blue Denim",
+  });
+  await expect(dialog).toBeVisible();
+  await expect(
+    dialog.getByRole("button", { name: "36", exact: true }),
+  ).toBeDisabled();
+  await dialog.getByRole("button", { name: "32", exact: true }).click();
+  await dialog.getByRole("button", { name: "Add to bag" }).click();
+  await expect(
+    dialog.getByRole("button", { name: "Added to bag" }),
+  ).toBeVisible();
+  await dialog.getByRole("link", { name: "View bag" }).click();
+  await expect(page.getByText("Blue · Size 32")).toBeVisible();
+  await page.goto("/shop?q=blue+jeans+under+1500", {
+    waitUntil: "domcontentloaded",
+  });
+  await expect(page.locator(".product-card")).toHaveCount(1);
+  await expect(
+    page.getByRole("link", { name: "Relaxed Blue Denim", exact: true }),
+  ).toBeVisible();
 });
 
 test("account offers email and mobile sign-in", async ({ page }) => {

@@ -30,7 +30,7 @@ npx playwright install chromium
 npm test
 ```
 
-The tests exercise browsing, search, variant selection, cart persistence, wishlist, sign-in options, demo checkout, admin fulfillment, returns and responsive layout in desktop and mobile Chromium.
+The tests exercise browsing, collection navigation, search, shareable filters, quick-add and variant selection, cart persistence, wishlist, sign-in options, demo checkout, admin fulfillment, returns and responsive layout in desktop and mobile Chromium.
 
 ## Deploy
 
@@ -38,7 +38,7 @@ Connect this repository to Netlify using the existing `netlify.toml`. Set enviro
 
 ## Portfolio features
 
-- Responsive storefront with six illustrative products, collection campaigns, search, filters, product detail, sample reviews, delivery estimate, wishlists, recently viewed items and persisted guest bag.
+- Responsive storefront with 18 illustrative garments, five curated collection pages, multi-select and shareable filters, budget-aware search, trending suggestions, quick-add size selection, product detail, sample reviews, delivery estimate, wishlists, recently viewed items and persisted guest bag.
 - Customer account showroom with email/mobile methods, saved addresses, offers and coupons, checkout, sample payment methods, order confirmation, order tracking, sample invoices, cancellation and return/exchange requests.
 - Admin showroom with order metrics, fulfillment controls, catalog/stock previews, customers, coupons, campaign previews, returns, support tickets and CSV reports. Catalog edits are illustrative controls while order, coupon, return and support state is shared with the customer journey.
 - For a production client, the next stage is connecting Neon PostgreSQL and Neon Auth, real inventory, payment, shipping, email and operational services with approved business settings.
@@ -48,3 +48,5 @@ Product names, prices, imagery and brand direction are sample content for review
 ### Preview imagery
 
 The campaign and catalog images were created with the built-in image generation tool and exported as compressed WebP files. The campaign prompt called for two South Asian fashion models in ivory and charcoal streetwear, staggered poses, a sunlit textured concrete studio, warm neutrals, natural textile detail, models on the right and space for the storefront headline on the left. The catalog prompt called for a six-frame studio contact sheet of an ivory oversized tee, black wide-leg jeans, olive cargo pants, white linen shirt, charcoal hoodie and brown ribbed top, using consistent warm-gray backgrounds and soft directional light. Both prompts excluded text, logos and watermarks.
+
+The expanded assortment adds two six-frame studio contact sheets with the same photographic direction: slate oversized tee, ecru and relaxed blue jeans, merlot long-sleeve top, beige canvas overshirt, black midi dress, charcoal pleated trousers, moss utility jacket, cocoa crewneck, pale-blue shirt, black city bomber and sand wide-leg trousers. The frames are saved individually under `public/images/` as WebP product assets.

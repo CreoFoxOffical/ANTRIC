@@ -103,7 +103,10 @@ export const initialOffers: DemoOffer[] = [
 export const initialInventory: DemoInventory[] = products.map(
   (product, index) => ({
     productId: product.id,
-    stock: [84, 32, 56, 12, 8, 47][index] ?? 20,
+    stock:
+      [84, 32, 56, 12, 8, 47, 62, 21, 35, 14, 18, 26, 45, 9, 37, 53, 6, 22][
+        index
+      ] ?? 20,
     active: true,
   }),
 );
